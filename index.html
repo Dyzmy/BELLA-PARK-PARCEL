@@ -11,8 +11,59 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261118-premium2">
   <link rel="stylesheet" href="assets/css/premium-accessibility.css?v=20261117-stability-table1">
+
+  <style id="bella-maintenance-style">
+    body > *:not(#bella-maintenance-screen) { display: none !important; }
+    #bella-maintenance-screen {
+      position: fixed; inset: 0; z-index: 2147483647;
+      display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(ellipse at top, #1d2b3c 0%, #101722 55%, #090d13 100%);
+      color: #f4f0e6; font-family: Inter, Manrope, Arial, sans-serif;
+      text-align: center; box-sizing: border-box;
+    }
+    #bella-maintenance-screen .maintenance-card {
+      width: min(100%, 520px); padding: 38px 28px;
+      border: 1px solid rgba(207,169,91,.38); border-radius: 22px;
+      background: rgba(15,23,34,.78); box-shadow: 0 24px 80px rgba(0,0,0,.38);
+    }
+    #bella-maintenance-screen .maintenance-mark {
+      width: 58px; height: 58px; margin: 0 auto 22px; display:grid; place-items:center;
+      border: 1px solid #c9a45b; border-radius: 17px; color: #e3c27d;
+      font-family: Georgia,serif; font-size: 24px; letter-spacing: 1px;
+    }
+    #bella-maintenance-screen .maintenance-kicker {
+      color: #d8b66e; font-size: 11px; font-weight: 800; letter-spacing: 2.4px;
+    }
+    #bella-maintenance-screen h1 {
+      margin: 14px 0 12px; font-family: Georgia,serif; font-size: clamp(30px,7vw,42px);
+      font-weight: 600; letter-spacing: -.7px;
+    }
+    #bella-maintenance-screen p {
+      margin: 0; color: #b9c2ce; font-size: 14px; line-height: 1.8;
+    }
+    #bella-maintenance-screen .maintenance-line {
+      width: 54px; height: 2px; margin: 25px auto;
+      background: linear-gradient(90deg,transparent,#d8b66e,transparent);
+    }
+    #bella-maintenance-screen .maintenance-foot {
+      color: #8793a2; font-size: 10px; letter-spacing: 1.5px;
+    }
+  </style>
 </head>
 <body>
+
+  <section id="bella-maintenance-screen" role="status" aria-live="polite">
+    <div class="maintenance-card">
+      <div class="maintenance-mark">BP</div>
+      <div class="maintenance-kicker">BELLA PARK · PARCEL MANAGEMENT</div>
+      <h1>Sedang Diselenggara</h1>
+      <p>Website BELLA PARK sedang melalui penambahbaikan sistem, aliran kerja dan paparan.</p>
+      <div class="maintenance-line"></div>
+      <p>Kami akan kembali selepas kerja penyelenggaraan selesai.</p>
+      <div class="maintenance-line"></div>
+      <div class="maintenance-foot">TERIMA KASIH ATAS KESABARAN ANDA</div>
+    </div>
+  </section>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Bella Park home">
