@@ -1,156 +1,51 @@
 <!doctype html>
 <html lang="ms">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101722">
-  <meta name="description" content="Bella Park Parcel Management System">
-  <title>BELLA PARK | Parcel Management</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261118-premium2">
-  <link rel="stylesheet" href="assets/css/premium-accessibility.css?v=20261117-stability-table1">
-
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Bella Park home">
-        <span class="brand-mark">BP</span>
-        <span class="brand-copy"><strong>BELLA PARK</strong><small>PARCEL MANAGEMENT SYSTEM</small></span>
-      </a>
-      <div class="topbar-right"><span class="live-dot"></span><span id="connection-label">SECURE STAFF DASHBOARD</span><button class="outline-button" id="profile-button" type="button" hidden>Profile</button><button class="outline-button" id="logout-button" type="button" hidden>Log keluar</button></div>
-    </header>
-
-    <main class="container" id="dashboard-content" hidden>
-      <section class="page-section" id="page-overview" data-page-panel="overview">
-      <section class="welcome">
-        <div>
-          <p class="eyebrow">OPERATIONS OVERVIEW</p>
-          <h1>Pickup <em>Records</em></h1>
-          <p class="subtitle">Rekod pickup parcel Bella Park dalam satu paparan.</p>
-        </div>
-        <div class="date-chip" id="today-label">TODAY</div>
-      </section>
-
-      </section>
-      <section class="page-section" id="page-riders" data-page-panel="riders">
-      <section class="month-panel admin-rider-panel" id="admin-rider-panel" hidden>
-        <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Pengurusan Driver / Rider</h2></div><span class="month-hint">Akaun scanner · SPX / J&amp;T / NINJA</span></div>
-        <form id="rider-create-form" class="rider-form">
-          <label>Nama penuh<input id="rider-name" maxlength="100" required placeholder="Nama driver / rider"></label>
-          <label>Username login<input id="rider-username" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+" required placeholder="contoh: ali.spx"></label>
-          <label>Email pemulihan<input id="rider-email" type="email" required placeholder="Email aktif rider"></label>
-          <label>Nombor telefon<input id="rider-phone" maxlength="30" required placeholder="01XXXXXXXX"></label>
-          <label>Courier<select id="rider-courier" required><option value="SPX">SPX</option><option value="J&amp;T">J&amp;T</option><option value="NINJA">NINJA</option></select></label>
-          <button class="auth-submit" id="rider-create-submit" type="submit">DAFTAR AKAUN RIDER</button>
-        </form>
-        <p class="rider-feedback" id="rider-feedback" role="status"></p>
-        <div class="rider-list-heading"><strong>Senarai Akaun Rider</strong><button class="outline-button" id="rider-refresh" type="button">Muat semula</button></div>
-        <div class="table-wrap"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>COURIER</th><th>TELEFON</th><th>STATUS</th><th>TINDAKAN</th></tr></thead><tbody id="rider-list-body"><tr><td colspan="6">Memuatkan...</td></tr></tbody></table></div>
-        <p class="account-note">Password sementara dijana secara automatik dan hanya dipaparkan sekali selepas pendaftaran berjaya. Serahkan kepada rider secara peribadi; rider boleh menukarnya melalui Profile.</p>
-      </section>
-      <section class="stats-grid" aria-label="Parcel summary">
-        <article class="stat-card total-card">
-          <div class="stat-top"><span class="stat-label">TOTAL PARCEL</span><span class="stat-icon">▦</span></div>
-          <div class="stat-value" id="grand-total">75</div>
-          <div class="stat-foot">Jumlah parcel direkodkan</div>
-        </article>
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">SPX</span><span class="courier-mark spx">S</span></div><div class="stat-value" id="spx-total">25</div><div class="stat-foot">Parcel</div></article>
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">J&amp;T</span><span class="courier-mark jt">J</span></div><div class="stat-value" id="jt-total">18</div><div class="stat-foot">Parcel</div></article>
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">NINJA</span><span class="courier-mark ninja">N</span></div><div class="stat-value" id="ninja-total">32</div><div class="stat-foot">Parcel</div></article>
-      </section>
-
-      <section class="month-panel driver-panel">
-        <div class="panel-heading"><div><p class="eyebrow">DRIVER / RIDER DIRECTORY</p><h2>Pilih Nama Driver / Rider</h2></div><span class="month-hint">Klik nama untuk buka arkib individu</span></div>
-        <div class="driver-grid" id="driver-summary"></div>
-      </section>
-      </section>
-      <section class="page-section" id="page-analytics" data-page-panel="analytics">
-      <section class="month-panel">
-        <div class="panel-heading"><div><p class="eyebrow">MONTHLY ARCHIVE</p><h2>Arkib <span id="archive-driver-title">Driver</span></h2></div><span class="month-hint">Pilih bulan untuk lihat rekod</span></div>
-        <div class="month-grid" id="month-summary"></div>
-      </section>
-
-      </section>
-      <section class="page-section" id="page-parcels" data-page-panel="parcels">
-      <section class="records-panel">
-        <div class="panel-heading">
-          <div><p class="eyebrow">PICKUP HISTORY</p><h2>Rekod Harian · <span id="archive-driver-title-table">Pickup</span></h2></div>
-          <button class="outline-button" id="export-button" type="button"><span>↓</span> Export CSV</button>
-        </div>
-        <div class="toolbar">
-          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Cari courier, driver atau tracking..." autocomplete="off"></label>
-          <label class="filter-wrap"><span>Courier</span><select id="courier-filter"><option value="ALL">Semua courier</option><option>SPX</option><option>J&amp;T</option><option>NINJA</option></select></label>
-        </div>
-        <div class="table-wrap">
-          <table class="daily-summary-table">
-            <thead><tr><th>TARIKH</th><th>PAGI</th><th>PETANG</th><th>TOTAL</th></tr></thead>
-            <tbody id="records-body"></tbody>
-          </table>
-        </div>
-        <div class="table-note"><span class="lock-icon">▣</span> Paparan sahaja · Rekod tidak boleh diedit atau dipadam melalui website.</div>
-      </section>
-      </section>
-      <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama">
-        <button type="button" class="nav-item active" data-page="overview"><span>⌂</span><small>Overview</small></button>
-        <button type="button" class="nav-item admin-nav" data-page="riders"><span>♙</span><small>Rider</small></button>
-        <button type="button" class="nav-item" data-page="parcels"><span>▤</span><small>Parcel</small></button>
-        <button type="button" class="nav-item" data-page="analytics"><span>▥</span><small>Analitik</small></button>
-        <button type="button" class="nav-item" data-page="account"><span>⚙</span><small>Akaun</small></button>
-      </nav>
-      <footer class="footer"><span>© <span id="year"></span> BELLA PARK</span><span>PARCEL MANAGEMENT SYSTEM</span></footer>
-    </main>
-  </div>
-
-  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
-    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-head"><div><p class="eyebrow">PICKUP DETAIL</p><h2 id="modal-title">Tracking Parcel</h2></div><button class="close-button" id="close-modal" aria-label="Tutup">×</button></div>
-      <div class="detail-meta" id="detail-meta"></div>
-      <div class="tracking-heading"><strong>Senarai Tracking</strong><span id="tracking-count"></span></div>
-      <ol class="tracking-list" id="tracking-list"></ol>
-    </section>
-  </div>
-  <section class="auth-screen" id="auth-screen">
-    <form class="auth-card" id="login-form">
-      <div class="auth-mark">BP</div>
-      <p class="eyebrow">BELLA PARK · STAFF ACCESS</p>
-      <h1>Log masuk</h1>
-      <p class="auth-description">Log masuk menggunakan akaun staf yang telah didaftarkan.</p>
-      <label>Username / Email<input id="login-email" type="text" autocomplete="username" required placeholder="Username atau email staf"></label>
-      <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Password"></label>
-      <label class="remember-row"><input id="remember-username" type="checkbox"> <span>Ingat username / email pada peranti ini</span></label>
-      <button class="auth-submit" id="login-submit" type="submit">LOG MASUK</button>
-      <button class="forgot-password-link" id="forgot-password-button" type="button">Lupa Password?</button>
-      <p class="auth-message" id="auth-message" role="status"></p>
-    </form>
-  </section><div class="account-backdrop" id="profile-modal" aria-hidden="true">
-    <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
-      <button class="account-close" id="profile-close" type="button" aria-label="Tutup">×</button>
-      <p class="eyebrow">BELLA PARK · ACCOUNT PROFILE</p>
-      <h2 id="profile-title">Profile / Kemaskini Akaun</h2>
-      <div class="profile-summary">
-        <div><small>USERNAME</small><strong id="profile-username">-</strong></div>
-        <div><small>EMAIL SEMASA</small><strong id="profile-current-email">Belum ditetapkan</strong></div>
-        <div><small>STATUS EMAIL</small><strong id="profile-email-status">Belum disahkan</strong></div>
-      </div>
-      <form id="profile-form">
-        <label>Email pemulihan baharu<input id="profile-email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
-        <label>Password baharu (pilihan)<input id="profile-password" type="password" minlength="8" autocomplete="new-password" placeholder="Kosongkan jika tidak mahu tukar"></label>
-        <label>Sahkan password baharu<input id="profile-password-confirm" type="password" minlength="8" autocomplete="new-password" placeholder="Masukkan semula password"></label>
-        <button class="auth-submit" id="profile-submit" type="submit">SIMPAN KEMASKINI</button>
-        <p class="account-message" id="profile-message" role="status"></p>
-      </form>
-    </section>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // Recovery links currently redirect to the site root; move their token fragment
-    // to the dedicated password-reset page without displaying it in the URL elsewhere.
-    if (location.hash.includes("type=recovery") || (location.hash.includes("access_token=") && location.hash.includes("type=recovery"))) {
-      location.replace("reset-password.html" + location.hash);
-    }
-  </script>
-  <script src="assets/js/dashboard.js?v=20261117-stability-table1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>BELLA PARK</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}
+body{padding:18px}
+#login-screen{width:min(100%,380px);margin:12vh auto;padding:24px;border:1px solid #222;background:#fff}
+#login-screen h2{font-size:20px;margin:0 0 18px}
+#login-screen label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+#login-screen input{width:100%;height:42px;padding:8px 10px;border:1px solid #555;border-radius:0;font-size:16px}
+#login-screen button{width:100%;height:44px;margin-top:18px;border:1px solid #111;background:#111;color:#fff;font-weight:700}
+#login-message{font-size:13px;color:#b00020;line-height:1.4}
+#forgot-link{display:block;margin-top:14px;text-align:center;color:#111;font-size:13px}
+#report{display:none;width:100%;max-width:1100px;margin:20px auto 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;color:#111;font-size:clamp(15px,2.1vw,21px)}
+th,td{border:1.5px solid #222;text-align:left;padding:8px 12px;font-weight:700;height:43px}
+th{font-size:1.05em}
+@media(max-width:520px){body{padding:8px}#report{margin:4px auto 0}table{font-size:15px}th,td{padding:7px 6px;height:38px}}
+</style>
+</head>
+<body>
+<section id="login-screen">
+<h2>BELLA PARK</h2>
+<form id="login-form">
+<label for="login-identity">Username / Email</label>
+<input id="login-identity" autocomplete="username" required>
+<label for="login-password">Password</label>
+<input id="login-password" type="password" autocomplete="current-password" required>
+<button id="login-button" type="submit">LOG MASUK</button>
+<p id="login-message" role="status"></p>
+</form>
+<a id="forgot-link" href="forgot-password.html">Lupa password?</a>
+</section>
+<main id="report">
+<table aria-label="Rekod parcel harian">
+<thead><tr><th>TARIKH</th><th>PAGI</th><th>PETANG</th><th>TOTAL</th></tr></thead>
+<tbody id="report-body"></tbody>
+</table>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+if(location.hash.includes("type=recovery"))location.replace("reset-password.html"+location.hash);
+</script>
+<script src="assets/js/dashboard.js?v=paper-only-20261207"></script>
 </body>
 </html>
