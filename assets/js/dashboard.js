@@ -30,7 +30,7 @@ function localMonth(value) { const p=localParts(value); return p.year+"-"+p.mont
 function localDateKey(value) { const p=localParts(value); return p.year+"-"+p.month+"-"+p.day; }
 function formatDateKey(key) {
   const [y,m,d]=key.split("-").map(Number);
-  return new Intl.DateTimeFormat("ms-MY",{timeZone:"Asia/Kuala_Lumpur",day:"2-digit",month:"short",year:"numeric"}).format(new Date(Date.UTC(y,m-1,d,12))).toUpperCase();
+  return String(d).padStart(2,"0")+"/"+String(m).padStart(2,"0")+"/"+String(y).slice(-2);
 }
 function formatTime(value) {
   return new Intl.DateTimeFormat("ms-MY",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(value));
@@ -205,6 +205,8 @@ function renderMonthSummary() {
 }
 function renderRecords() {
   const records=recordsForMonth(activeMonthKey);
+  cofunction renderRecords() {
+  const records=recordsForMonth(activeMonthKey);
   const [year,month]=activeMonthKey.split("-").map(Number);
   const daysInMonth=new Date(year,month,0).getDate();
   const query=$("search-input").value.trim().toLowerCase();
@@ -215,27 +217,22 @@ function renderRecords() {
     const dayRecords=records.filter(r=>r.dateKey===key);
     const visible=dayRecords.filter(r=>(courierFilter==="ALL"||r.courier===courierFilter)&&
       [r.dateKey,r.time,r.courier,r.rider,...r.tracking].join(" ").toLowerCase().includes(query));
-    if(!visible.length)continue;
     const inWindow=(record,start,end)=>{
       const minutes=record.hour*60+record.minute;
       return minutes>=start&&minutes<=end;
     };
     const pagi=visible.filter(r=>inWindow(r,540,780));
     const petang=visible.filter(r=>inWindow(r,840,1050));
-    const luar=visible.filter(r=>!inWindow(r,540,780)&&!inWindow(r,840,1050));
     const netCount=rs=>rs.reduce((n,r)=>n+r.parcelDetails.filter(p=>p.review_status!=="pangkah"&&p.delivery_status!=="cancelled").length,0);
     const pagiTotal=netCount(pagi);
     const petangTotal=netCount(petang);
-    const total=netCount(visible);
-    const couriers=[...new Set(visible.map(r=>r.courier))].join(", ");
+    const total=pagiTotal+petangTotal;
     rows.push(`<tr><td data-label="Tarikh">${formatDateKey(key)}</td>
-      <td data-label="Pagi · 9:00–1:00">${pagi.length?`<button class="total-link" type="button" data-records="${escapeHtml(pagi.map(r=>r.id).join(","))}">${pagiTotal.toLocaleString("ms-MY")}#</button>`:"—"}</td>
-      <td data-label="Petang · 2:00–5:30">${petang.length?`<button class="total-link" type="button" data-records="${escapeHtml(petang.map(r=>r.id).join(","))}">${petangTotal.toLocaleString("ms-MY")}#</button>`:"—"}</td>
-      <td data-label="Courier">${escapeHtml(couriers)}${luar.length?`<small class="outside-hours">Luar waktu: ${netParcelCount(luar)}#</small>`:""}</td>
-      <td data-label="Jumlah"><strong>${total?total.toLocaleString("ms-MY")+"#":"0"}</strong></td></tr>`);
+      <td data-label="Pagi">${pagiTotal.toLocaleString("ms-MY")}</td>
+      <td data-label="Petang">${petangTotal.toLocaleString("ms-MY")}</td>
+      <td data-label="Total"><strong>${total.toLocaleString("ms-MY")}</strong></td></tr>`);
   }
-  $("records-body").innerHTML=rows.length?rows.join(""):'<tr><td class="empty-row" colspan="5">Tiada rekod sepadan.</td></tr>';
-  document.querySelectorAll("[data-records]").forEach(button=>button.addEventListener("click",()=>showDetails(button.dataset.records.split(","))));
+  $("records-body").innerHTML=rows.join("");
 }
 function showDetails(ids) {
   const selected=pickupRecords.filter(r=>ids.includes(r.id));
