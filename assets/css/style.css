@@ -456,3 +456,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   }
   .table-wrap tbody td.empty-row::before{content:none}
 }
+
+
+/* Daily parcel summary — match the supplied four-column white spreadsheet. */
+.daily-summary-table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff!important;color:#111!important;font-family:Arial,sans-serif;font-size:clamp(14px,2vw,20px);white-space:nowrap}
+.daily-summary-table thead{background:#fff!important}
+.daily-summary-table th,.daily-summary-table td{color:#111!important;background:#fff!important;border:1.5px solid #222!important;text-align:left;padding:8px 12px;font-weight:700}
+.daily-summary-table th{font-size:1.05em}
+.daily-summary-table td strong{color:#111!important;font-weight:700}
+.daily-summary-table tbody tr:hover td{background:#fff!important}
+.table-wrap:has(.daily-summary-table){border:0;border-radius:0;background:#fff}
+@media(max-width:760px){.table-wrap:has(.daily-summary-table){overflow-x:auto;border:1px solid #222}.daily-summary-table{min-width:430px;font-size:15px}.daily-summary-table th,.daily-summary-table td{padding:8px 9px}}
